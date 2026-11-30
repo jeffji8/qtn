@@ -1,5 +1,5 @@
 // Update this version whenever the app shell or bundled assets change.
-const CACHE = 'qtn-pwa-v1';
+const CACHE = 'qtn-pwa-v2';
 const ASSETS = ['./offline.html', './logo.png', './fonts/NotoSansSC-Variable.woff2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

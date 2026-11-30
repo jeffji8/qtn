@@ -9,7 +9,13 @@
 <meta name="theme-color" content="#F5F5F7" />
 <link rel="manifest" href="manifest.webmanifest" />
 <script>
-if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('android');
+if (/Android/i.test(navigator.userAgent)) {
+  document.documentElement.classList.add('android');
+  const fontStyles = document.createElement('link');
+  fontStyles.rel = 'stylesheet';
+  fontStyles.href = 'fonts/misans/MiSansVF.min.css';
+  document.head.appendChild(fontStyles);
+}
 </script>
 <script src="pwa.js" defer></script>
 <style>
@@ -138,7 +144,7 @@ button.action-btn:active{transform:scale(0.97)}
 .line{font-size:14px}
 }
 @media (max-width:380px){.big-money{font-size:18px}}
-html.android *{font-family:"Noto Sans SC Web",sans-serif}
+html.android,html.android *{font-family:"MiSans VF",sans-serif!important}
 .pwa-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .pwa-controls button{border:1px solid var(--border-light);border-radius:10px;background:white;color:var(--li-green);padding:10px 16px;cursor:pointer;font-size:14px}
 [hidden]{display:none!important}
