@@ -7,8 +7,13 @@
 <link rel="icon" type="image/png" href="logo.png" sizes="1024x1024" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <meta name="theme-color" content="#F5F5F7" />
+<link rel="manifest" href="manifest.webmanifest" />
+<script>
+if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('android');
+</script>
+<script src="pwa.js" defer></script>
 <style>
-@font-face{font-family:"Noto Sans SC Web";src:local("Noto Sans SC"),local("Noto Sans CJK SC"),url("fonts/NotoSansSC-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans SC Web";src:url("fonts/NotoSansSC-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 :root{--li-green:#0A7A59;--li-green-light:#F1FAF6;--bg-color:#F5F5F7;--card-bg:#FFFFFF;--apple-gray:#F5F5F7;--text-main:#1D1D1F;--text-sub:#86868B;--border-light:#E5E5EA;--border-focus:#C7C7CC;--radius-lg:20px;--radius-md:14px;--radius-sm:10px;--shadow-card:0 4px 24px rgba(0, 0, 0, 0.04);--transition:all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1)}
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans SC Web",sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg-color);color:var(--text-main);font-size:15px;-webkit-font-smoothing:antialiased}
@@ -133,6 +138,17 @@ button.action-btn:active{transform:scale(0.97)}
 .line{font-size:14px}
 }
 @media (max-width:380px){.big-money{font-size:18px}}
+html.android *{font-family:"Noto Sans SC Web",sans-serif}
+.pwa-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.pwa-controls button{border:1px solid var(--border-light);border-radius:10px;background:white;color:var(--li-green);padding:10px 16px;cursor:pointer;font-size:14px}
+[hidden]{display:none!important}
+html.android .app-layout{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+html.android .title{font-size:clamp(20px,6vw,26px)}
+html.android .manual-discount-inputs{grid-template-columns:minmax(0,1fr) 88px 64px}
+html.android .money-box{min-width:0}
+html.android .big-money{font-size:clamp(16px,4.7vw,24px)}
+@media (min-width:900px){.app-layout{max-width:1200px}.quote-col{width:48%;max-width:520px}.panel,.quote-card{min-width:0}.title{font-size:clamp(22px,2.2vw,26px)}}
+@media (hover:hover){button:focus-visible,a:focus-visible{outline:3px solid var(--li-green);outline-offset:3px}}
 </style>
 </head>
 <body>
@@ -144,6 +160,10 @@ button.action-btn:active{transform:scale(0.97)}
 <h1 class="title">配置您的理想汽车</h1>
 </div>
 <div class="sub">Design by Jeff V3.0 Beta</div>
+<div class="pwa-controls" hidden id="pwaControls">
+<button type="button" hidden id="installApp">安装报价单</button>
+<button type="button" hidden id="updateApp">新版已就绪，刷新更新</button>
+</div>
 <div class="form-group">
 <label class="section-title">选择车型</label>
 <div class="apple-select-wrapper">
