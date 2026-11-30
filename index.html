@@ -284,16 +284,16 @@ const $id=id=>document.getElementById(id);
 const $qAll=sel=>document.querySelectorAll(sel);
 
 const SUI_XIN_HUAN_CONFIG={
-"理想 i9":{minDp:59800,rate:3.32},
-"理想 i6":{minDp:39800,rate:3.32},
-"理想 i8 后驱长续航":{minDp:59800,rate:3.32},
-"理想 i8 四驱高性能":{minDp:59800,rate:3.32},
-"理想 L6":{minDp:39800,rate:3.32},
-"理想 L8 Ultra":{minDp:69800,rate:3.32},
-"理想 L8 Livis":{minDp:69800,rate:3.32},
-"理想 L9 Ultra":{minDp:79800,rate:3.32},
-"理想 L9 Livis":{minDp:79800,rate:3.32},
-"理想 MEGA Home":{minDp:89800,rate:3.32}
+"理想 i9":{minDp:59800,rate:3.80},
+"理想 i6":{minDp:39800,rate:3.80},
+"理想 i8 后驱长续航":{minDp:59800,rate:3.80},
+"理想 i8 四驱高性能":{minDp:59800,rate:3.80},
+"理想 L6":{minDp:39800,rate:3.80},
+"理想 L8 Ultra":{minDp:69800,rate:3.80},
+"理想 L8 Livis":{minDp:69800,rate:3.80},
+"理想 L9 Ultra":{minDp:79800,rate:3.80},
+"理想 L9 Livis":{minDp:79800,rate:3.80},
+"理想 MEGA Home":{minDp:89800,rate:3.80}
 };
 
 const FINANCE_OPTION_CATALOG={
@@ -612,10 +612,10 @@ downPaymentMode="ratio";syncDownPaymentByRatio(getCurrentInvoicePrice());calcula
 function renderPriceLine(label,value,isDiscount=false){return `<div class="line"><span class="label">${escapeHtml(label)}</span><span class="value">${isDiscount?"-":""}￥${formatMoney(value)}</span></div>`;}
 
 function renderSuiXinPlan(d, l, i, t, carName) {
-const config = SUI_XIN_HUAN_CONFIG[carName] || {minDp:0,rate:3.32};
-const rate = config.rate / 100;
+const config = SUI_XIN_HUAN_CONFIG[carName] || {minDp:0,rate:3.80};
+const rateBps = Math.round(config.rate * 100);
 const yearlyPrincipal = l / 5;
-const totalInterest = l * 3 * rate;
+const totalInterest = l * 3 * rateBps / 10000;
 const totalIntHtml = `￥${formatMoney(roundUpYuan(totalInterest))}`;
 
 const r=(d+l)>0?Math.round(d/(d+l)*100):0;
@@ -645,10 +645,10 @@ ${renderPriceLine("购置税", t)}
 
 for (let year = 1; year <= 5; year++) {
 const remPrincipal = l - yearlyPrincipal * (year - 1);
-const mInterest = remPrincipal * rate / 12;
+const mInterest = remPrincipal * rateBps / 120000;
 
-const regularPayment = roundUpYuan(mInterest);
-const lastPayment = roundUpYuan(yearlyPrincipal + mInterest);
+const regularPayment = Math.round(mInterest);
+const lastPayment = Math.round(yearlyPrincipal + mInterest);
 
 const mStart = (year - 1) * 12 + 1;
 const mEnd = year * 12 - 1;
